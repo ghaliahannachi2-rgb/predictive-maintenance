@@ -5,11 +5,13 @@ Bases de donnees SQL & NoSQL
 
 ## Architecture
 
+```
 Simulateur (fleet.py) --MQTT--> Mosquitto --> Ingestor --> MongoDB (telemetry, alerts)
 |
 +--> PostgreSQL (referentiel, interventions)
 |
 FastAPI --> Streamlit
+```
 
 
 - **MongoDB 7** : collection time-series `telemetry` (5,18 M de documents, TTL 30 jours) + `alerts`
