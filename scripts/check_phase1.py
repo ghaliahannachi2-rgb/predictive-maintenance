@@ -2,10 +2,11 @@
 check_phase1.py — Vérifie les critères d'acceptation de la Phase 1.
 """
 import time
+import os
 from datetime import datetime, timedelta, timezone
 from pymongo import MongoClient
 
-c = MongoClient("mongodb://localhost:27017")
+c = MongoClient(os.getenv("MONGO_URI", "mongodb://localhost:27017"))
 db = c["usine"]
 
 n = db.telemetry.estimated_document_count()
